@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-receipt"></i> Registrar Nueva Renta</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Seleccionar Reserva Confirmada</label>
+                        <select class="form-select" name="reserva" required>
+                            <option value="">Seleccione una reserva...</option>
+                            {% for res in reservas_disponibles %}
+                            <option value="{{ res.id }}">
+                                #{{ res.id }} - {{ res.cliente.nombre }} {{ res.cliente.apellido }} ({{ res.fecha_entrada }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Servicios Adicionales (Mantener Ctrl para seleccionar varios)</label>
+                        <select class="form-select" name="servicios" multiple size="4">
+                            {% for serv in servicios %}
+                            <option value="{{ serv.id }}">{{ serv.nombre }} (${{ serv.costo }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" name="pagado" id="checkPagado">
+                        <label class="form-check-label" for="checkPagado">
+                            ¿Ya está pagado?
+                        </label>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">Generar Renta</button>
+                        <a href="{% url 'ver_rentas' %}" class="btn btn-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

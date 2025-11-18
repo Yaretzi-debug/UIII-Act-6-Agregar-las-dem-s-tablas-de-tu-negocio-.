@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0"><i class="bi bi-cash-coin"></i> Lista de Rentas</h4>
+                <a href="{% url 'agregar_renta' %}" class="btn btn-light btn-sm">
+                    <i class="bi bi-plus-lg"></i> Registrar Renta
+                </a>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Folio</th>
+                                <th>Huésped (Reserva)</th>
+                                <th>Fecha Check-in</th>
+                                <th>Total</th>
+                                <th>Pagado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for renta in rentas %}
+                            <tr>
+                                <td>RT-{{ renta.id }}</td>
+                                <td>{{ renta.reserva.cliente.nombre }} (Hab. {{ renta.reserva.habitacion.numero }})</td>
+                                <td>{{ renta.fecha_checkin_real|date:"d/m/Y H:i" }}</td>
+                                <td>${{ renta.monto_total }}</td>
+                                <td>
+                                    {% if renta.pagado %}
+                                        <span class="badge bg-success">Sí</span>
+                                    {% else %}
+                                        <span class="badge bg-danger">Pendiente</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <a href="{% url 'realizar_actualizacion_renta' renta.id %}" class="btn btn-warning btn-sm">
+                                            <i class="bi bi-pencil"></i> Editar
+                                        </a>
+                                        <a href="{% url 'realizar_borrado_renta' renta.id %}" class="btn btn-danger btn-sm">
+                                            <i class="bi bi-trash"></i> Borrar
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="6" class="text-center">No hay rentas activas</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
